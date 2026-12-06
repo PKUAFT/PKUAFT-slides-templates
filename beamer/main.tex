@@ -1,0 +1,168 @@
+% !TEX program = xelatex
+% =====================================================================
+%  协会演示模板 · Beamer
+% =====================================================================
+%  版式取自仓库根目录的 AFT.pptx（16:9，960 × 540 磅），坐标与原文件一致：
+%    · 画布 12192000 × 6858000 EMU
+%    · 颜色 / 字体 / 字号取自 theme1.xml 与 slideMaster1.xml
+%    · 封面取 slideLayout1.xml + slide1.xml
+%    · 内容页取 slideLayout4.xml + slide2.xml
+%  图片统一放在仓库根目录的 assets/ 下。
+%
+%  编译：latexmk -xelatex main.tex   （或连续跑两遍 xelatex）
+%  字体：Kaiti SC（macOS 自带）
+% =====================================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% ---------- 字体：全篇 Kaiti SC（原主题 majorFont/minorFont） ----------
+\usepackage[fontset=none]{ctex}
+\setCJKmainfont[AutoFakeBold=2.5]{Kaiti SC}
+\setCJKsansfont[AutoFakeBold=2.5]{Kaiti SC}
+\setmainfont[AutoFakeBold=2.5]{Kaiti SC}
+\setsansfont[AutoFakeBold=2.5]{Kaiti SC}
+
+\usepackage{tikz}
+\graphicspath{{../assets/}{assets/}}   % 在 beamer/ 或仓库根编译都能找到图片
+
+% ---------- 颜色（theme1.xml clrScheme） ----------
+\definecolor{band}{HTML}{C30F22}      % 封面红条（layout1 直接填色）
+\definecolor{rule}{HTML}{C00000}      % 红线（C00000）
+\definecolor{pentline}{HTML}{600000}  % 页码箭头描边（accent1 50% shade）
+
+% ---------- 尺寸工具 ----------
+% 坐标系统一用 PPT 磅值：整页 960 × 540 磅
+\newlength\PPTU
+\pgfmathsetlength{\PPTU}{\paperwidth/960}
+% \ptt{2800} = 28 磅（参数是 1/100 磅）
+\newlength\PPTUh
+\setlength\PPTUh{\dimexpr\PPTU/10\relax}
+\newcommand{\ptt}[1]{\dimexpr #1\PPTUh/10\relax}
+
+% ---------- 全局样式 ----------
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=\ptt{4013}, text margin right=\ptt{8120}}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=rule}
+\setbeamercolor{frametitle}{fg=black,bg=}
+\setbeamercolor{itemize item}{fg=black}
+\setbeamercolor{itemize subitem}{fg=black}
+\setbeamerfont{frametitle}{size=\fontsize{\ptt{2800}}{\ptt{3500}}\selectfont}
+
+% ---------- 正文与列表（slideMaster1.xml bodyStyle） ----------
+% 正文 28pt / 二级 24pt，项目符号「•」，缩进 18pt，行距 90%→此处用 162% 便于阅读
+\setlength\leftmargini{\ptt{1800}}
+\setlength\leftmarginii{\ptt{1800}}
+\setbeamertemplate{itemize item}{\textbullet}
+\setbeamertemplate{itemize subitem}{\textbullet}
+\setbeamerfont{itemize/enumerate body}%
+  {size=\fontsize{\ptt{2800}}{\ptt{4536}}\selectfont}
+\setbeamerfont{itemize/enumerate subbody}%
+  {size=\fontsize{\ptt{2400}}{\ptt{3888}}\selectfont}
+\makeatletter
+\def\@listi{\leftmargin\leftmargini \topsep\z@ \parsep\z@
+  \itemsep\ptt{1000}}
+\def\@listii{\leftmargin\leftmarginii \topsep\ptt{500} \parsep\z@
+  \itemsep\ptt{500}}
+\makeatother
+
+% ---------- 内容页：logo、红线、页码箭头（slideLayout4.xml） ----------
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}[remember picture, overlay,
+      shift={(current page.north west)}, x=\PPTU, y=-\PPTU]
+    \useasboundingbox (0,0) rectangle (960,540);
+    % 右上角 logo：9822060, 285733, 2369940×876141 EMU
+    \node[anchor=north west, inner sep=0] at (773.39,22.50)
+      {\includegraphics[width=\ptt{18661}, height=\ptt{6899}]{logo.png}};
+    % 标题下红线：509047, 993619, 9313013×0，28575 EMU = 2.25pt
+    \draw[rule, line width=\ptt{225}] (40.08,78.24) -- (773.39,78.24);
+    % 页脚红线：509047, 6356350, 10652289×0
+    \draw[rule, line width=\ptt{225}] (40.08,500.50) -- (878.84,500.50);
+    % 页码箭头：homePlate 11352408, 6383731, 761035×377069，
+    % accent1 填充 + accent1 50% 描边（1pt）
+    \filldraw[fill=rule, draw=pentline, line width=\ptt{100}]
+      (893.89,502.66) -- (938.86,502.66) -- (953.81,517.50)
+      -- (938.86,532.34) -- (893.89,532.34) -- cycle;
+    % 箭头左侧的小标志：11161336, 6383731, 381163×377072
+    \node[anchor=north west, inner sep=0] at (878.85,502.66)
+      {\includegraphics[width=\ptt{3001}, height=\ptt{2969}]{badge-mark.png}};
+    % 页码（封面不显示）
+    \node[text=white, font=\fontsize{\ptt{1800}}{\ptt{2000}}\selectfont]
+      at (916.35,517.50) {\insertframenumber};
+  \end{tikzpicture}%
+}
+
+% ---------- 页标题（slideLayout4 标题框：509588, 404813, 1979612×490537） ----------
+% 宽度只有 155.87 磅，长标题会像原 PPT 一样换行，甚至压到红线上。
+\setbeamertemplate{frametitle}{%
+  \vbox to \ptt{7240}{%
+    \vskip\ptt{4100}%
+    \hskip\ptt{720}% 原占位符默认左内边距 91440 EMU = 7.2pt
+    \begin{minipage}[t]{\ptt{14147}}% 155.87 - 7.2 - 7.2
+      \usebeamerfont{frametitle}\insertframetitle\par
+    \end{minipage}%
+    \vss
+  }%
+}
+
+% ---------- 页脚资料来源（slideLayout4：397273, 6421739） ----------
+\newcommand{\source}[1]{%
+  \begin{tikzpicture}[remember picture, overlay,
+      shift={(current page.north west)}, x=\PPTU, y=-\PPTU]
+    \node[anchor=north west, inner sep=0, text=black, text width=\ptt{84000},
+          font=\fontsize{\ptt{1400}}{\ptt{2000}}\selectfont]
+      at (38.48,510.15) {#1};% 31.28+7.2 左内边距；505.65+3.6 上内边距（实测对齐）
+  \end{tikzpicture}%
+}
+
+\begin{document}
+
+% =====================================================================
+%  第 1 页 · 封面（slideLayout1 + slide1）
+% =====================================================================
+\begingroup
+\setbeamertemplate{background}{}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay,
+      shift={(current page.north west)}, x=\PPTU, y=-\PPTU]
+    \useasboundingbox (0,0) rectangle (960,540);
+    % 红色横幅：0, 1599740, 12192000×2678112 EMU
+    \fill[band] (0,125.96) rectangle (960,336.83);
+    % 右上角 logo
+    \node[anchor=north west, inner sep=0] at (773.39,22.50)
+      {\includegraphics[width=\ptt{18661}, height=\ptt{6899}]{logo.png}};
+    % 封面标题：990600, 2076450, 10210800×1381125；36.75pt 粗体白字，居中
+    \node[anchor=center, text=white,
+          font=\fontsize{\ptt{3675}}{\ptt{4410}}\selectfont\bfseries]
+      at (480,217.88)
+      {\begin{minipage}{\ptt{80400}}\centering 北京大学金融科技协会\end{minipage}};
+    % 副标题：990600, 3657600, 10210800×419100；19.5pt 白字
+    \node[anchor=center, text=white,
+          font=\fontsize{\ptt{1950}}{\ptt{2340}}\selectfont]
+      at (480,304.50) {2026-XX-XX};
+    % 封面底部图片：2617470, 4658721, 6408420×1503514 EMU
+    % 可替换 assets/partner-logo.png（如主办/合作机构标志），不需要时删除本行
+    \node[anchor=north west, inner sep=0] at (206.10,366.83)
+      {\includegraphics[width=\ptt{50460}, height=\ptt{11839}]{partner-logo.png}};
+  \end{tikzpicture}
+\end{frame}
+\endgroup
+
+% =====================================================================
+%  第 2 页 · 内容页（slideLayout4 + slide2）
+% =====================================================================
+% 原文件这一页没有正文占位符，只有标题、资料来源和页码；
+% 需要正文时按母版正文样式（28pt、「•」、18pt 缩进）加 itemize 即可：
+%
+%   \begin{itemize}
+%     \item 一级要点
+%     \item 一级要点
+%       \begin{itemize}
+%         \item 二级要点
+%       \end{itemize}
+%   \end{itemize}
+%
+\begin{frame}[t]{1.1 标题}
+  \source{资料来源：}
+\end{frame}
+
+\end{document}

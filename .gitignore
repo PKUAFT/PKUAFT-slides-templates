@@ -1,0 +1,11 @@
+# LaTeX 中间文件
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb
+*.xdv
+*.fdb_latexmk
+*.fls
